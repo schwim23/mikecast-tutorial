@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Your Own AI-Powered Daily Podcast — MikeCast Tutorial</title>
+  <meta name="description" content="A complete guide to MikeCast — automated news briefing + podcast delivered to your inbox every morning using Python, OpenAI, and GitHub Actions." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Mobile top bar -->
+<div class="topbar">
+  <span class="topbar-title">MikeCast Tutorial</span>
+  <button class="hamburger" id="hamburger" aria-label="Toggle navigation">&#9776;</button>
+</div>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+  <ul class="nav-list">
+    <li><a href="#hero"><span class="nav-num">0</span> Intro</a></li>
+    <li><a href="#what-youll-build"><span class="nav-num">1</span> What You'll Build</a></li>
+    <li><a href="#make-it-yours"><span class="nav-num">★</span> Make It Your Own</a></li>
+    <li><a href="#prerequisites"><span class="nav-num">2</span> Prerequisites</a></li>
+    <li><a href="#topics-sources"><span class="nav-num">3</span> Topics &amp; Sources</a></li>
+    <li><a href="#setup-repo"><span class="nav-num">4</span> Set Up Repo</a></li>
+    <li><a href="#api-keys"><span class="nav-num">5</span> API Keys &amp; Secrets</a></li>
+    <li><a href="#python-script"><span class="nav-num">6</span> Python Script</a></li>
+    <li><a href="#generate-assets"><span class="nav-num">7</span> Generate Assets</a></li>
+    <li><a href="#github-actions"><span class="nav-num">8</span> GitHub Actions</a></li>
+    <li><a href="#rss-hosting"><span class="nav-num">9</span> RSS Hosting</a></li>
+    <li><a href="#apple-podcasts"><span class="nav-num">10</span> Apple Podcasts</a></li>
+    <li><a href="#spotify"><span class="nav-num">11</span> Spotify</a></li>
+    <li><a href="#troubleshooting"><span class="nav-num">12</span> Troubleshooting</a></li>
+  </ul>
+</nav>
+
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" aria-label="Tutorial navigation">
+    <div class="sidebar-logo">
+      <h2>MikeCast Tutorial</h2>
+      <p>AI-powered daily podcast</p>
+    </div>
+    <nav>
+      <ul class="nav-list">
+        <li><a href="#hero" class="nav-link"><span class="nav-num">0</span> Introduction</a></li>
+        <li><a href="#what-youll-build" class="nav-link"><span class="nav-num">1</span> What You'll Build</a></li>
+        <li><a href="#make-it-yours" class="nav-link"><span class="nav-num">★</span> Make It Your Own</a></li>
+        <li><a href="#prerequisites" class="nav-link"><span class="nav-num">2</span> Prerequisites</a></li>
+        <li><a href="#topics-sources" class="nav-link"><span class="nav-num">3</span> Topics &amp; Sources</a></li>
+        <li><a href="#setup-repo" class="nav-link"><span class="nav-num">4</span> Set Up Repo</a></li>
+        <li><a href="#api-keys" class="nav-link"><span class="nav-num">5</span> API Keys &amp; Secrets</a></li>
+        <li><a href="#python-script" class="nav-link"><span class="nav-num">6</span> The Python Script</a></li>
+        <li><a href="#generate-assets" class="nav-link"><span class="nav-num">7</span> Generate Assets</a></li>
+        <li><a href="#github-actions" class="nav-link"><span class="nav-num">8</span> GitHub Actions</a></li>
+        <li><a href="#rss-hosting" class="nav-link"><span class="nav-num">9</span> RSS Hosting</a></li>
+        <li><a href="#apple-podcasts" class="nav-link"><span class="nav-num">10</span> Apple Podcasts</a></li>
+        <li><a href="#spotify" class="nav-link"><span class="nav-num">11</span> Spotify</a></li>
+        <li><a href="#troubleshooting" class="nav-link"><span class="nav-num">12</span> Troubleshooting</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <!-- ── HERO ─────────────────────────────────────────────── -->
+    <section id="hero" class="hero">
+      <span class="hero-eyebrow">Open-source template · Free to host · No server needed</span>
+      <h1>Clone the Template.<br><span>Launch Your Own Cast.</span></h1>
+      <p class="hero-sub">
+        Fork MikeCast, rename it, point it at your topics — and you have a fully automated
+        daily podcast + email briefing + static website, deployed free on GitHub Pages in under 30 minutes.
+      </p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="https://github.com/schwim23/mikecast/generate" target="_blank" rel="noopener">
+          &#128203; Clone the Template
+        </a>
+        <a class="btn btn-outline" href="https://schwim23.github.io/mikecast/" target="_blank" rel="noopener">
+          &#9654; See Live Demo
+        </a>
+        <a class="btn btn-outline" href="https://github.com/schwim23/mikecast" target="_blank" rel="noopener">
+          &#128196; Browse Source
+        </a>
+      </div>
+    </section>
+
+    <!-- ── 1. WHAT YOU'LL BUILD ─────────────────────────────── -->
+    <section id="what-youll-build" class="section">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <h2>What You'll Build</h2>
+      </div>
+
+      <p>
+        MikeCast is a fully-automated pipeline that runs every weekday morning,
+        pulling from a dozen news sources, scoring articles with GPT-4o, generating
+        a polished email briefing <em>and</em> a conversational podcast episode — then
+        delivering everything automatically with zero manual intervention.
+      </p>
+
+      <img class="diagram" src="assets/arch-overview.png"
+           alt="MikeCast architecture: Sources → Collect → Score → Generate → TTS → Deliver → GitHub Pages"
+           width="1200" height="400" />
+      <p class="diagram-caption">End-to-end architecture — from raw RSS feeds to your podcast app</p>
+
+      <div class="output-list">
+        <div class="output-card">
+          <div class="icon">&#128239;</div>
+          <h4>Email Newsletter</h4>
+          <p>Styled HTML briefing with top 25 stories, sent via Gmail SMTP</p>
+        </div>
+        <div class="output-card">
+          <div class="icon">&#127911;</div>
+          <h4>Podcast Episode</h4>
+          <p>5-minute MP3 generated by OpenAI TTS, conversational tone</p>
+        </div>
+        <div class="output-card">
+          <div class="icon">&#127760;</div>
+          <h4>Web Dashboard</h4>
+          <p>Browsable archive of all briefings hosted on GitHub Pages</p>
+        </div>
+        <div class="output-card">
+          <div class="icon">&#128280;</div>
+          <h4>RSS Feed</h4>
+          <p>iTunes-compatible feed.xml — subscribe in any podcast app</p>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <strong>Cloud-first design:</strong> This tutorial translates MikeCast's original
+        local-cron setup into a fully cloud-based GitHub Actions version. You do <em>not</em>
+        need a dedicated Linux server — just a free GitHub account.
+      </div>
+
+      <p>Once you've cloned the repo, use Claude Code to orient yourself before making any changes:</p>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code</span>
+          <span class="claude-block-note">understand the codebase first</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Read mikecast_briefing.py and give me a plain-English summary of the full pipeline — from fetching news to sending email — in under 10 bullet points. Note any configuration constants I might want to change.</p>
+      </div>
+    </section>
+
+    <!-- ── MAKE IT YOUR OWN ────────────────────────────────── -->
+    <section id="make-it-yours" class="section featured">
+      <div class="section-header">
+        <div class="section-num star">★</div>
+        <h2>Make It Your Own</h2>
+      </div>
+
+      <p>
+        MikeCast is a template. Fork it once and it becomes <em>your</em> podcast —
+        your name, your topics, your voice. The same GitHub Actions pipeline runs on
+        your repo, the same GitHub Pages CDN hosts your site. You own it end to end.
+      </p>
+
+      <h3>What GitHub Pages hosts for you</h3>
+      <p>
+        When you push to <code>main</code>, GitHub Pages automatically serves your entire
+        repo as a public static website — no server, no build step, no config beyond flipping
+        one toggle in Settings. Everything the daily script generates lands at a permanent
+        public URL:
+      </p>
+
+      <div class="table-wrap url-table">
+        <table>
+          <thead>
+            <tr><th>File in repo</th><th>Public URL on GitHub Pages</th><th>What it is</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>index.html</code></td>
+              <td>https://you.github.io/yourcast/</td>
+              <td>Your podcast dashboard — browsable episode archive</td>
+            </tr>
+            <tr>
+              <td><code>data/feed.xml</code></td>
+              <td>https://you.github.io/yourcast/data/feed.xml</td>
+              <td>RSS feed — paste into Apple Podcasts &amp; Spotify</td>
+            </tr>
+            <tr>
+              <td><code>data/audio/episode_YYYYMMDD.mp3</code></td>
+              <td>https://you.github.io/yourcast/data/audio/…</td>
+              <td>Episode audio — linked from the feed automatically</td>
+            </tr>
+            <tr>
+              <td><code>data/cover.png</code></td>
+              <td>https://you.github.io/yourcast/data/cover.png</td>
+              <td>Podcast cover art — referenced in the RSS feed</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5-step quickstart</h3>
+
+      <div class="quickstart-grid">
+        <div class="qs-card">
+          <span class="qs-num">Step 1</span>
+          <h4>Fork the template</h4>
+          <p>Click "Use this template" on GitHub — creates your own copy at <code>github.com/YOU/yourcast</code></p>
+        </div>
+        <div class="qs-card">
+          <span class="qs-num">Step 2</span>
+          <h4>Rename the show</h4>
+          <p>Replace "MikeCast" with your show name throughout the codebase (one Claude Code prompt)</p>
+        </div>
+        <div class="qs-card">
+          <span class="qs-num">Step 3</span>
+          <h4>Set your Pages URL</h4>
+          <p>Update <code>SITE_BASE_URL</code> so audio links in the feed point to your GitHub Pages domain</p>
+        </div>
+        <div class="qs-card">
+          <span class="qs-num">Step 4</span>
+          <h4>Add your secrets</h4>
+          <p>5 env vars in Settings → Secrets → Actions (API keys + Gmail)</p>
+        </div>
+        <div class="qs-card">
+          <span class="qs-num">Step 5</span>
+          <h4>Enable Pages</h4>
+          <p>Settings → Pages → Deploy from branch → main / root → Save. Done.</p>
+        </div>
+      </div>
+
+      <h3>Do it with Claude Code</h3>
+
+      <p>Steps 2 and 3 touch a dozen files — let Claude Code do the work:</p>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Step 1 of 3: Rename the show</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Rename this podcast from "MikeCast" to "TechCast" (swap in your chosen name) throughout the entire codebase — all strings and variable names in mikecast_briefing.py, the GitHub Actions workflow YAML, index.html page title and headings, and the RSS channel metadata strings inside generate_rss_feed(). Also rename the file mikecast_briefing.py to techcast_briefing.py and update the workflow run: step to call the new filename. Show me every file you changed.</p>
+      </div>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Step 2 of 3: Set your GitHub Pages URL</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Update SITE_BASE_URL in the script to https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/ — this is the base URL GitHub Pages uses to serve your repo. Find every place this value flows into the RSS feed (audio enclosure URLs, cover art href, feed self-link) and confirm they will all be correct after this change.</p>
+      </div>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Step 3 of 3: Update your podcast identity</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Update the podcast identity fields inside generate_rss_feed(): set the RSS channel title, description, link, itunes:author, managingEditor, and itunes:owner/itunes:email to my information. Also update the itunes:category to match my content (e.g. "Technology", "Business", "News"). Show me all the lines you changed.</p>
+      </div>
+
+      <div class="callout tip">
+        <strong>Naming your cast:</strong> Keep it short — "TechCast", "MarketPulse", "ScienceBrew".
+        It appears in Apple Podcasts search results and in your listeners' podcast apps, so treat it like
+        a real show name. Avoid spaces if you can — cleaner as a GitHub repo name too.
+      </div>
+    </section>
+
+    <!-- ── 2. PREREQUISITES ─────────────────────────────────── -->
+    <section id="prerequisites" class="section">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <h2>Prerequisites</h2>
+      </div>
+
+      <p>Everything listed below is free or has a generous free tier. You only need your
+         local machine for the initial setup step — after that, everything runs in the cloud.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Requirement</th>
+              <th>Purpose</th>
+              <th>Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GitHub account</td>
+              <td>Repo hosting, Actions runner, Pages hosting</td>
+              <td>Free</td>
+            </tr>
+            <tr>
+              <td>OpenAI account + API key</td>
+              <td>GPT-4o (scoring &amp; writing) + TTS (audio)</td>
+              <td>~$1–3 / month</td>
+            </tr>
+            <tr>
+              <td>NYT Developer account + API key</td>
+              <td>New York Times news articles</td>
+              <td>Free tier</td>
+            </tr>
+            <tr>
+              <td>Gmail account + App Password</td>
+              <td>SMTP delivery of email briefings</td>
+              <td>Free</td>
+            </tr>
+            <tr>
+              <td>Python 3.11+ (local)</td>
+              <td>Initial setup and testing only</td>
+              <td>Free</td>
+            </tr>
+            <tr>
+              <td>Claude Code CLI</td>
+              <td>Generating assets, customizing code, debugging</td>
+              <td>Free with Claude subscription</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout tip">
+        <strong>Tip:</strong> For Gmail, you must use an
+        <a href="https://support.google.com/accounts/answer/185833" target="_blank" rel="noopener">App Password</a>
+        (not your regular password). Enable 2-step verification first, then generate the App Password
+        under <em>Google Account → Security → 2-Step Verification → App passwords</em>.
+      </div>
+
+      <p>Verify your local environment is ready before continuing:</p>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code</span>
+          <span class="claude-block-note">check your local setup</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Check whether Python 3.11 or higher and pip are installed on this machine. Show the versions. Then verify these packages are importable: feedparser, openai, requests, beautifulsoup4. For any that are missing, show the exact pip install command to fix it.</p>
+      </div>
+    </section>
+
+    <!-- ── 3. TOPICS & SOURCES ──────────────────────────────── -->
+    <section id="topics-sources" class="section">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <h2>Choose Your Topics &amp; Sources</h2>
+      </div>
+
+      <p>
+        MikeCast organizes content into <strong>categories</strong>. Each category pulls
+        from one or more sources. GPT-4o scores every article 1–100 for relevance, so you
+        don't need to curate manually — just pick categories that match your interests
+        and the scoring layer handles the rest.
+      </p>
+
+      <p>Pick 3–5 categories to keep your briefing focused and your OpenAI costs low.</p>
+
+      <h3>Built-in Free Sources (no API key required)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Source</th><th>Category</th><th>Endpoint Type</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Hacker News (Algolia)</td><td>AI &amp; Tech</td><td>JSON API</td></tr>
+            <tr><td>TechCrunch</td><td>AI &amp; Tech</td><td>RSS</td></tr>
+            <tr><td>Ars Technica</td><td>AI &amp; Tech</td><td>RSS</td></tr>
+            <tr><td>Reddit r/technology</td><td>AI &amp; Tech</td><td>RSS</td></tr>
+            <tr><td>CNBC Top News</td><td>Business &amp; Markets</td><td>RSS</td></tr>
+            <tr><td>Reuters Business</td><td>Business &amp; Markets</td><td>RSS</td></tr>
+            <tr><td>ESPN NY Giants / Yankees</td><td>NY Sports</td><td>RSS</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>API-Key Sources</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Source</th><th>Category</th><th>Sign-up URL</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>New York Times</td>
+              <td>All categories</td>
+              <td><a href="https://developer.nytimes.com/" target="_blank" rel="noopener">developer.nytimes.com</a></td>
+            </tr>
+            <tr>
+              <td>OpenAI (GPT-4o + TTS)</td>
+              <td>Scoring &amp; generation</td>
+              <td><a href="https://platform.openai.com/" target="_blank" rel="noopener">platform.openai.com</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Customizing your topics with Claude Code</h3>
+      <p>Adding a new category is a one-prompt job. The script follows a consistent pattern — Claude Code can read it and match that pattern exactly:</p>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Add a category</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Add a "World News" category to mikecast_briefing.py that pulls from BBC News RSS (https://feeds.bbci.co.uk/news/world/rss.xml) and Reuters World News (https://feeds.reuters.com/reuters/worldNews). Follow the exact same pattern as the existing entries in the CATEGORIES dict.</p>
+      </div>
+
+      <p>To bias the scoring toward companies or topics you care about most:</p>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Tune the scoring prompt</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Update the GPT-4o scoring prompt in score_and_rank_articles() so that articles mentioning OpenAI, Anthropic, Google DeepMind, or NVIDIA receive a +15 point scoring bonus. Keep all other scoring logic the same and don't change the 1–100 scale.</p>
+      </div>
+    </section>
+
+    <!-- ── 4. SET UP THE REPO ───────────────────────────────── -->
+    <section id="setup-repo" class="section">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <h2>Set Up the Repository</h2>
+      </div>
+
+      <p>
+        Fork the MikeCast template on GitHub (or clone it locally to customize before pushing).
+        The repo is structured so that <code>data/</code> is the only directory the Actions
+        workflow writes to — everything else is source code.
+      </p>
+
+      <h3>1. Fork or clone</h3>
+      <div class="code-label">.bash</div>
+      <pre><code><span class="cm"># Option A: clone and push to your own new repo</span>
+<span class="fn">git</span> clone https://github.com/schwim23/mikecast.git
+<span class="fn">cd</span> mikecast
+
+<span class="cm"># Option B: use GitHub's template feature</span>
+<span class="cm"># → github.com/schwim23/mikecast → "Use this template" button</span></code></pre>
+
+      <h3>2. Repository structure</h3>
+
+      <img class="diagram" src="assets/folder-structure.png"
+           alt="Repository folder structure diagram"
+           width="700" height="540" />
+      <p class="diagram-caption">Key files and directories in the MikeCast repo</p>
+
+      <p>
+        The <code>data/</code> directory is created automatically the first time the script runs
+        (<code>DATA_DIR.mkdir(exist_ok=True)</code> runs at module load). You don't need to
+        create it manually.
+      </p>
+
+      <p>Let Claude Code generate the supporting files so you don't have to write them from scratch:</p>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Step 1 of 2: .gitignore</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Create a .gitignore for this Python project. Exclude: .env, __pycache__/, *.pyc, .DS_Store, .venv/, *.egg-info/, and data/audio/*.mp3 (audio files are large; they're committed by the Actions workflow, not locally).</p>
+      </div>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Step 2 of 2: requirements.txt</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Read mikecast_briefing.py and generate an accurate requirements.txt by inspecting all import statements. Include only third-party packages (not Python stdlib). Pin each package to a recent stable version.</p>
+      </div>
+
+      <div class="callout info">
+        <strong>GitHub Pages note:</strong> The <code>data/feed.xml</code> file will be publicly
+        accessible at <code>https://YOUR-USERNAME.github.io/REPO-NAME/data/feed.xml</code> once
+        you enable GitHub Pages in Section 9.
+      </div>
+    </section>
+
+    <!-- ── 5. API KEYS / SECRETS ────────────────────────────── -->
+    <section id="api-keys" class="section">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <h2>Configure API Keys (GitHub Secrets)</h2>
+      </div>
+
+      <p>
+        Never commit API keys to your repository. GitHub Secrets encrypts them and injects
+        them as environment variables at runtime — your keys are never visible in logs.
+      </p>
+
+      <h3>How to add a secret</h3>
+      <ol class="step-list">
+        <li><span>Go to your repo on GitHub → click <strong>Settings</strong> (top nav)</span></li>
+        <li><span>In the left sidebar, click <strong>Secrets and variables</strong> → <strong>Actions</strong></span></li>
+        <li><span>Click <strong>New repository secret</strong></span></li>
+        <li><span>Enter the secret name (exactly as shown in the table below) and paste the value</span></li>
+        <li><span>Click <strong>Add secret</strong> — repeat for each secret</span></li>
+      </ol>
+
+      <h3>Required secrets</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Secret Name</th><th>What to paste</th><th>Where to get it</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>NYTAPIKEY</code></td>
+              <td>Your NYT API key</td>
+              <td><a href="https://developer.nytimes.com/get-started" target="_blank" rel="noopener">developer.nytimes.com/get-started</a></td>
+            </tr>
+            <tr>
+              <td><code>OPENAI_API_KEY</code></td>
+              <td>Your OpenAI secret key (<code>sk-…</code>)</td>
+              <td><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a></td>
+            </tr>
+            <tr>
+              <td><code>GMAIL_APP_PASSWORD</code></td>
+              <td>16-character Gmail App Password</td>
+              <td>Google Account → Security → App passwords</td>
+            </tr>
+            <tr>
+              <td><code>GMAIL_FROM</code></td>
+              <td>Your full Gmail address</td>
+              <td>e.g. <code>yourname@gmail.com</code></td>
+            </tr>
+            <tr>
+              <td><code>GMAIL_TO</code></td>
+              <td>Recipient address(es)</td>
+              <td>Can be same as <code>GMAIL_FROM</code>; comma-separate multiple</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <strong>Gmail App Password vs. regular password:</strong> Using your regular Gmail
+        password will not work — Google blocks it. You must generate a dedicated App Password.
+        This requires 2-Step Verification to be enabled on your Google account.
+      </div>
+
+      <p>Add startup validation so the script fails immediately with a clear message if any secret is missing, rather than crashing mid-run:</p>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Add env var validation</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Add a validate_env() function to mikecast_briefing.py that checks all 5 required environment variables are set: NYTAPIKEY, OPENAI_API_KEY, GMAIL_APP_PASSWORD, GMAIL_FROM, GMAIL_TO. If any are missing, raise a clear ValueError that lists each missing variable name and a one-line hint on where to get it. Call validate_env() at the top of main() before anything else runs.</p>
+      </div>
+    </section>
+
+    <!-- ── 6. PYTHON SCRIPT ─────────────────────────────────── -->
+    <section id="python-script" class="section">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <h2>Understand the Python Script</h2>
+      </div>
+
+      <p>
+        <code>mikecast_briefing.py</code> is a single-file script that orchestrates
+        the entire pipeline. Here's what each major function does:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Function</th><th>What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>collect_all_news()</code></td>
+              <td>Fetches raw articles from all configured sources (RSS, JSON APIs, NYT API)</td>
+            </tr>
+            <tr>
+              <td><code>deduplicate()</code></td>
+              <td>Loads <code>briefing_history.json</code> and removes stories seen in the last 7 days</td>
+            </tr>
+            <tr>
+              <td><code>score_and_rank_articles()</code></td>
+              <td>Sends each article title + summary to GPT-4o; receives a 1–100 relevance score</td>
+            </tr>
+            <tr>
+              <td><code>select_top_articles()</code></td>
+              <td>Picks the best 25 articles across all categories using the scores</td>
+            </tr>
+            <tr>
+              <td><code>generate_briefing()</code></td>
+              <td>GPT-4o writes a fully-styled HTML email newsletter from the top articles</td>
+            </tr>
+            <tr>
+              <td><code>generate_podcast_script()</code></td>
+              <td>GPT-4o writes a 5-minute conversational podcast script covering the top stories</td>
+            </tr>
+            <tr>
+              <td><code>generate_audio()</code></td>
+              <td>Sends the podcast script to OpenAI TTS; saves MP3 to <code>data/audio/</code></td>
+            </tr>
+            <tr>
+              <td><code>send_email()</code></td>
+              <td>Attaches the MP3, embeds the HTML body, and sends via Gmail SMTP</td>
+            </tr>
+            <tr>
+              <td><code>update_rss_feed()</code></td>
+              <td>Appends the new episode (with iTunes tags) to <code>data/feed.xml</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Customizing the script</h3>
+      <p>All the key configuration lives at the top of the file. Use these prompts to make common customizations without needing to read through the full script:</p>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Change voice and episode length</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>In mikecast_briefing.py, change the TTS voice from "onyx" to "nova" and increase PODCAST_MAX_WORDS to 900. Show me the lines you changed.</p>
+      </div>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Add a news source</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Add the MIT Technology Review RSS feed (https://www.technologyreview.com/feed/) as a source to the "AI &amp; Tech" category in mikecast_briefing.py. Follow the same dict format as the existing sources in that category.</p>
+      </div>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Change the podcast tone</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Rewrite the system prompt inside generate_podcast_script() so the output sounds like an upbeat morning radio host — energetic and conversational — rather than a formal news anchor. Keep the same structure (intro, top stories, sign-off) but change the tone instructions in the prompt string.</p>
+      </div>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Add run-time logging</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Add a one-line timestamped status print before and after each major function call in main(): collecting news, deduplicating, scoring, generating briefing, generating podcast script, TTS, sending email, updating RSS. Format: "[HH:MM:SS] Starting: &lt;step&gt;" and "[HH:MM:SS] Done: &lt;step&gt; (Xs)". Don't log any API keys or passwords.</p>
+      </div>
+
+      <div class="code-label">mikecast_briefing.py — key config section</div>
+      <pre><code><span class="cm"># ── Configuration ─────────────────────────────────────────</span>
+<span class="var">PODCAST_VOICE</span>     = <span class="st">"onyx"</span>         <span class="cm"># OpenAI TTS voice</span>
+<span class="var">PODCAST_MAX_WORDS</span> = <span class="nm">750</span>            <span class="cm"># ~5 min at normal speech pace</span>
+<span class="var">TOP_ARTICLES</span>      = <span class="nm">25</span>             <span class="cm"># stories per briefing</span>
+<span class="var">DEDUP_DAYS</span>        = <span class="nm">7</span>              <span class="cm"># skip stories seen recently</span>
+<span class="var">SCORE_MODEL</span>       = <span class="st">"gpt-4o"</span>       <span class="cm"># model for scoring</span>
+<span class="var">WRITE_MODEL</span>       = <span class="st">"gpt-4o"</span>       <span class="cm"># model for writing</span>
+
+<span class="var">CATEGORIES</span> = {
+    <span class="st">"AI &amp; Tech"</span>: [
+        {<span class="st">"type"</span>: <span class="st">"rss"</span>,  <span class="st">"url"</span>: <span class="st">"https://hnrss.org/frontpage"</span>},
+        {<span class="st">"type"</span>: <span class="st">"rss"</span>,  <span class="st">"url"</span>: <span class="st">"https://techcrunch.com/feed/"</span>},
+        {<span class="st">"type"</span>: <span class="st">"rss"</span>,  <span class="st">"url"</span>: <span class="st">"https://feeds.arstechnica.com/arstechnica/index"</span>},
+    ],
+    <span class="st">"Business &amp; Markets"</span>: [
+        {<span class="st">"type"</span>: <span class="st">"rss"</span>,  <span class="st">"url"</span>: <span class="st">"https://www.cnbc.com/id/100003114/device/rss/rss.html"</span>},
+    ],
+    <span class="st">"NY Sports"</span>: [
+        {<span class="st">"type"</span>: <span class="st">"rss"</span>,  <span class="st">"url"</span>: <span class="st">"https://www.espn.com/espn/rss/nfl/news"</span>},
+    ],
+}</code></pre>
+    </section>
+
+    <!-- ── 7. GENERATE ASSETS ───────────────────────────────── -->
+    <section id="generate-assets" class="section">
+      <div class="section-header">
+        <div class="section-num">7</div>
+        <h2>Generate Assets with Claude Code</h2>
+      </div>
+
+      <p>
+        Your podcast needs a cover image — Apple Podcasts requires at least 1400×1400 px.
+        Rather than using design software, generate it programmatically with Python's
+        Pillow library. This keeps everything version-controlled and reproducible.
+      </p>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Step 1 of 3: Generate cover art</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Write a Python PIL script that generates a 1400x1400 podcast cover image. Requirements: dark navy background #0d1117, a solid blue bar (#4f8ef7) across the top 100px, bold white text "MikeCast" centered at y=700 in the largest available system font, muted gray text "#8b949e" reading "Daily AI News Briefing" centered at y=870 in a smaller size. Try LiberationSans-Bold first, fall back to DejaVuSans-Bold. Save to assets/cover-art.png.</p>
+      </div>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Step 2 of 3: Run and verify dimensions</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Run assets/generate_cover.py and verify the output file was created at assets/cover-art.png. Then use PIL to open it and confirm its size is exactly 1400x1400 pixels. Print the result.</p>
+      </div>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Step 3 of 3: Generate platform badges</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Write a PIL script that generates three badge PNG images at 180x54px each: one for Apple Podcasts (dark #1c1c1e background, white text "Listen on Apple Podcasts"), one for Spotify (#1DB954 green background, white text "Listen on Spotify"), and one RSS badge (#f97316 orange, white text "Subscribe via RSS"). Save them to data/badge-apple.png, data/badge-spotify.png, and data/badge-rss.png.</p>
+      </div>
+
+      <h3>The PIL approach</h3>
+      <p>Here's the pattern every asset script in this project follows — useful context if you want to write your own:</p>
+
+      <div class="code-label">assets/generate_cover.py — pattern</div>
+      <pre><code><span class="kw">from</span> PIL <span class="kw">import</span> Image, ImageDraw, ImageFont
+<span class="kw">import</span> os
+
+<span class="var">W</span>, <span class="var">H</span> = <span class="nm">1400</span>, <span class="nm">1400</span>
+<span class="var">img</span> = Image.<span class="fn">new</span>(<span class="st">"RGB"</span>, (<span class="var">W</span>, <span class="var">H</span>), (<span class="nm">13</span>, <span class="nm">17</span>, <span class="nm">23</span>))   <span class="cm"># #0d1117</span>
+<span class="var">draw</span> = ImageDraw.<span class="fn">Draw</span>(<span class="var">img</span>)
+
+<span class="cm"># Blue accent bar at top</span>
+<span class="var">draw</span>.<span class="fn">rectangle</span>([<span class="nm">0</span>, <span class="nm">0</span>, <span class="var">W</span>, <span class="nm">100</span>], fill=(<span class="nm">79</span>, <span class="nm">142</span>, <span class="nm">247</span>))
+
+<span class="var">font_lg</span> = ImageFont.<span class="fn">truetype</span>(<span class="st">"/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"</span>, <span class="nm">130</span>)
+<span class="var">font_sm</span> = ImageFont.<span class="fn">truetype</span>(<span class="st">"/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"</span>, <span class="nm">62</span>)
+
+<span class="var">draw</span>.<span class="fn">text</span>((<span class="var">W</span>//<span class="nm">2</span>, <span class="nm">700</span>), <span class="st">"MikeCast"</span>, fill=(<span class="nm">230</span>, <span class="nm">237</span>, <span class="nm">243</span>), font=<span class="var">font_lg</span>, anchor=<span class="st">"mm"</span>)
+<span class="var">draw</span>.<span class="fn">text</span>((<span class="var">W</span>//<span class="nm">2</span>, <span class="nm">870</span>), <span class="st">"Daily AI News Briefing"</span>, fill=(<span class="nm">139</span>, <span class="nm">148</span>, <span class="nm">158</span>), font=<span class="var">font_sm</span>, anchor=<span class="st">"mm"</span>)
+
+<span class="var">img</span>.<span class="fn">save</span>(<span class="st">"assets/cover-art.png"</span>)</code></pre>
+
+      <div class="callout tip">
+        <strong>PIL vs. external services:</strong> Using PIL keeps assets fully reproducible —
+        no Figma export, no API calls, no binary blobs that can't be regenerated from source.
+        Run the script any time you want to update colors, text, or dimensions.
+      </div>
+    </section>
+
+    <!-- ── 8. GITHUB ACTIONS ─────────────────────────────────── -->
+    <section id="github-actions" class="section">
+      <div class="section-header">
+        <div class="section-num">8</div>
+        <h2>GitHub Actions Workflow</h2>
+      </div>
+
+      <p>
+        The <code>.github/workflows/briefing.yml</code> file tells GitHub to run your script
+        automatically every weekday morning. It also commits the generated files (audio, HTML,
+        feed.xml) back to the repo so they're served by GitHub Pages.
+      </p>
+
+      <img class="diagram" src="assets/gh-actions-flow.png"
+           alt="GitHub Actions workflow steps diagram"
+           width="1200" height="520" />
+      <p class="diagram-caption">The 7-step Actions pipeline that runs every weekday at 6:45 AM ET</p>
+
+      <h3>Full workflow file</h3>
+
+      <div class="code-label">.github/workflows/briefing.yml</div>
+      <pre><code><span class="var">name</span>: Daily MikeCast Briefing
+
+<span class="var">on</span>:
+  <span class="var">schedule</span>:
+    - <span class="var">cron</span>: <span class="st">'45 11 * * 1-5'</span>   <span class="cm"># 6:45 AM ET on weekdays (UTC-5 in winter)</span>
+  <span class="var">workflow_dispatch</span>:          <span class="cm"># also allows manual trigger from Actions tab</span>
+
+<span class="var">jobs</span>:
+  <span class="var">briefing</span>:
+    <span class="var">runs-on</span>: ubuntu-latest
+    <span class="var">permissions</span>:
+      <span class="var">contents</span>: write           <span class="cm"># required so the job can git push</span>
+
+    <span class="var">steps</span>:
+      - <span class="var">uses</span>: actions/checkout@v4
+
+      - <span class="var">uses</span>: actions/setup-python@v5
+        <span class="var">with</span>:
+          <span class="var">python-version</span>: <span class="st">'3.12'</span>
+
+      - <span class="var">run</span>: pip install -r requirements.txt
+
+      - <span class="var">name</span>: Generate briefing
+        <span class="var">env</span>:
+          <span class="var">NYTAPIKEY</span>: $<span class="op">{{</span> secrets.NYTAPIKEY <span class="op">}}</span>
+          <span class="var">OPENAI_API_KEY</span>: $<span class="op">{{</span> secrets.OPENAI_API_KEY <span class="op">}}</span>
+          <span class="var">GMAIL_APP_PASSWORD</span>: $<span class="op">{{</span> secrets.GMAIL_APP_PASSWORD <span class="op">}}</span>
+          <span class="var">GMAIL_FROM</span>: $<span class="op">{{</span> secrets.GMAIL_FROM <span class="op">}}</span>
+          <span class="var">GMAIL_TO</span>: $<span class="op">{{</span> secrets.GMAIL_TO <span class="op">}}</span>
+        <span class="var">run</span>: python mikecast_briefing.py
+
+      - <span class="var">name</span>: Commit &amp; push data
+        <span class="var">run</span>: |
+          git config user.name <span class="st">"MikeCast Bot"</span>
+          git config user.email <span class="st">"actions@github.com"</span>
+          git add data/ briefing_history.json
+          git diff --staged --quiet || \
+            git commit -m <span class="st">"briefing $(date +%Y-%m-%d)"</span>
+          git push</code></pre>
+
+      <h3>Key notes</h3>
+      <ul>
+        <li>
+          <strong>UTC offset:</strong> GitHub Actions cron uses UTC. In winter (EST = UTC-5),
+          <code>11:45 UTC</code> = <code>6:45 AM ET</code>. In summer (EDT = UTC-4), change to
+          <code>10:45 UTC</code> for the same local time.
+        </li>
+        <li>
+          <strong><code>workflow_dispatch</code>:</strong> Lets you trigger the workflow
+          manually from the Actions tab — useful for testing or backfilling a missed day.
+        </li>
+        <li>
+          <strong><code>permissions: contents: write</code>:</strong> Without this, the job
+          cannot push commits back to the repo.
+        </li>
+        <li>
+          <strong>Free tier limits:</strong> GitHub Actions gives 2,000 minutes/month on free
+          accounts. Each MikeCast run takes ~2–3 minutes, so ~20 weekday runs/month ≈ 50 minutes —
+          well within the free limit.
+        </li>
+      </ul>
+
+      <p>Before your first real run, have Claude Code audit the workflow file for common mistakes:</p>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Audit the workflow</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Read .github/workflows/briefing.yml and check for these common issues: (1) is "permissions: contents: write" set at the job level? (2) does the cron expression match the intended local time accounting for UTC offset? (3) is actions/checkout@v4 used? (4) does the commit step handle the case where there's nothing new to commit (empty diff)? Report any problems and suggest fixes.</p>
+      </div>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Fix a push permission error</span>
+          <span class="claude-block-note">use if the git push step fails</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>My GitHub Actions workflow fails on the git push step with "remote: Permission to USER/REPO.git denied to github-actions[bot]". Read .github/workflows/briefing.yml and identify the cause. The fix is almost always a missing permissions block — show me exactly where to add it.</p>
+      </div>
+    </section>
+
+    <!-- ── 9. RSS HOSTING ────────────────────────────────────── -->
+    <section id="rss-hosting" class="section">
+      <div class="section-header">
+        <div class="section-num">9</div>
+        <h2>Host the RSS Feed on GitHub Pages</h2>
+      </div>
+
+      <p>
+        GitHub Pages turns your repo into a full static website — no separate hosting, no
+        build pipeline, no cost. Everything your daily script commits to <code>main</code>
+        is instantly live at your public URL. That includes the podcast dashboard, the RSS
+        feed, the audio files, and the cover art.
+      </p>
+
+      <img class="diagram" src="assets/rss-hosting-flow.png"
+           alt="RSS hosting and distribution flow diagram"
+           width="1000" height="360" />
+      <p class="diagram-caption">One push to main → your entire site updates automatically</p>
+
+      <h3>Your complete static site</h3>
+      <p>
+        After enabling Pages, every file in your repo has a permanent public URL. Here's what
+        each one does:
+      </p>
+
+      <div class="table-wrap url-table">
+        <table>
+          <thead>
+            <tr><th>Repo file</th><th>Public URL</th><th>Used by</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>index.html</code></td>
+              <td>https://you.github.io/yourcast/</td>
+              <td>Browsers — your podcast website and episode archive</td>
+            </tr>
+            <tr>
+              <td><code>data/feed.xml</code></td>
+              <td>https://you.github.io/yourcast/data/feed.xml</td>
+              <td>Apple Podcasts, Spotify, any RSS app</td>
+            </tr>
+            <tr>
+              <td><code>data/audio/episode_YYYYMMDD.mp3</code></td>
+              <td>https://you.github.io/yourcast/data/audio/…</td>
+              <td>Podcast apps (linked from feed enclosure tags)</td>
+            </tr>
+            <tr>
+              <td><code>data/cover.png</code></td>
+              <td>https://you.github.io/yourcast/data/cover.png</td>
+              <td>Apple Podcasts (itunes:image href in the feed)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout info">
+        <strong>How updates work:</strong> The GitHub Actions workflow commits new files to
+        <code>data/</code> and pushes. GitHub Pages picks up the push within ~60 seconds and
+        the CDN updates. Podcast apps check the feed on their own schedule (Apple Podcasts
+        checks roughly every hour). No manual deploy step — ever.
+      </div>
+
+      <h3>Enable GitHub Pages</h3>
+      <ol class="step-list">
+        <li><span>Go to your repo → <strong>Settings</strong> → <strong>Pages</strong> (left sidebar)</span></li>
+        <li><span>Under <em>Source</em>, select <strong>Deploy from a branch</strong></span></li>
+        <li><span>Branch: <strong>main</strong>, Folder: <strong>/ (root)</strong> → click <strong>Save</strong></span></li>
+        <li><span>Wait ~60 seconds, then your site is live at <code>https://YOUR-USERNAME.github.io/REPO-NAME/</code></span></li>
+      </ol>
+
+      <h3>Your feed URL</h3>
+      <div class="code-label">Feed URL pattern</div>
+      <pre><code>https://YOUR-USERNAME.github.io/REPO-NAME/data/feed.xml
+
+<span class="cm"># Example:</span>
+https://schwim23.github.io/mikecast/data/feed.xml</code></pre>
+
+      <h3>iTunes tag checklist</h3>
+      <ul class="checklist">
+        <li>Cover art URL in <code>&lt;itunes:image href="..."&gt;</code> — must be PNG or JPEG, ≥ 1400×1400 px</li>
+        <li><code>&lt;itunes:author&gt;</code> — your name or show name</li>
+        <li><code>&lt;itunes:category text="Technology"&gt;</code> — pick from Apple's category list</li>
+        <li><code>&lt;itunes:explicit&gt;false&lt;/itunes:explicit&gt;</code></li>
+        <li><code>&lt;itunes:owner&gt;</code> with <code>&lt;itunes:email&gt;</code> — your email for Apple to contact you</li>
+        <li>Each <code>&lt;item&gt;</code> has <code>&lt;enclosure url="..." type="audio/mpeg" length="..."&gt;</code></li>
+      </ul>
+
+      <p>Once you have at least one episode, use Claude Code to audit the feed before submitting to Apple:</p>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Validate feed.xml</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Read data/feed.xml and audit it against Apple Podcasts RSS requirements. Check for: itunes:image href (must be an HTTPS URL), itunes:author, itunes:category, itunes:explicit, itunes:owner containing itunes:email, and that each &lt;item&gt; has an &lt;enclosure&gt; tag with url, type="audio/mpeg", and length attributes. List every missing or malformed tag and show the correct XML to fix each one.</p>
+      </div>
+
+      <div class="callout warn">
+        <strong>Cover art size matters:</strong> Apple Podcasts will reject your feed if the cover
+        image is smaller than 1400×1400 px or hosted on a domain that blocks crawlers. Use a
+        GitHub Pages URL for the cover art — it's reliably crawlable.
+      </div>
+    </section>
+
+    <!-- ── 10. APPLE PODCASTS ────────────────────────────────── -->
+    <section id="apple-podcasts" class="section">
+      <div class="section-header">
+        <div class="section-num">10</div>
+        <h2>Submit to Apple Podcasts</h2>
+      </div>
+
+      <p>
+        Apple Podcasts Connect is the portal for submitting your show. Once approved (usually 24–72
+        hours), your podcast appears in search results in Apple Podcasts and is automatically
+        syndicated to many other apps that use the Apple Podcasts directory.
+      </p>
+
+      <ol class="step-list">
+        <li><span>Go to <a href="https://podcastsconnect.apple.com" target="_blank" rel="noopener">podcastsconnect.apple.com</a> and sign in with your Apple ID</span></li>
+        <li><span>Click <strong>+</strong> → <strong>Add a Show</strong> → <strong>RSS Feed</strong></span></li>
+        <li><span>Paste your GitHub Pages feed URL → click <strong>Validate</strong></span></li>
+        <li><span>Review the parsed metadata — fix any red errors before proceeding</span></li>
+        <li><span>Set: <em>Category</em> (e.g. Technology), <em>Language</em>, <em>Update Frequency</em> (Daily)</span></li>
+        <li><span>Check: <em>"I own or have rights to distribute all content in this podcast"</em></span></li>
+        <li><span>Click <strong>Submit</strong> — review takes 24–72 hours</span></li>
+        <li><span>Once approved, you'll receive your Apple Podcasts show URL to share</span></li>
+      </ol>
+
+      <h3>Common pitfalls</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Validation Error</th><th>Fix</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cover art too small</td>
+              <td>Must be ≥ 1400×1400 px. Regenerate with the PIL script at 1400px.</td>
+            </tr>
+            <tr>
+              <td>Cover art unreachable</td>
+              <td>Host it on GitHub Pages, not localhost or private storage</td>
+            </tr>
+            <tr>
+              <td>Missing <code>itunes:author</code></td>
+              <td>Add <code>&lt;itunes:author&gt;Your Name&lt;/itunes:author&gt;</code> to the channel</td>
+            </tr>
+            <tr>
+              <td>No episodes found</td>
+              <td>Trigger the Actions workflow manually to generate at least one episode first</td>
+            </tr>
+            <tr>
+              <td>Audio URL not HTTPS</td>
+              <td>Confirm your <code>enclosure</code> URLs start with <code>https://</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>If the validator says your cover art is unreachable, this prompt diagnoses the root cause in the script:</p>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Debug cover art URL</span>
+          <span class="claude-block-note">use when Apple says cover art is unreachable</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Read generate_rss_feed() in mikecast_briefing.py and find where SITE_BASE_URL is defined and where itunes:image href is set. Print the exact URL that would appear in the feed after deployment. If SITE_BASE_URL doesn't match the pattern https://YOUR-USERNAME.github.io/REPO-NAME/, show me the one line to change it.</p>
+      </div>
+    </section>
+
+    <!-- ── 11. SPOTIFY ──────────────────────────────────────── -->
+    <section id="spotify" class="section">
+      <div class="section-header">
+        <div class="section-num">11</div>
+        <h2>Submit to Spotify</h2>
+      </div>
+
+      <p>
+        Spotify for Podcasters is simpler than Apple Podcasts — it verifies ownership via
+        a code sent to the email in your feed's <code>&lt;managingEditor&gt;</code> tag.
+        Most shows go live within a few hours.
+      </p>
+
+      <ol class="step-list">
+        <li><span>Go to <a href="https://podcasters.spotify.com" target="_blank" rel="noopener">podcasters.spotify.com</a> → click <strong>Get Started</strong></span></li>
+        <li><span>Choose <strong>I have an existing podcast</strong> → paste your RSS feed URL → click <strong>Next</strong></span></li>
+        <li><span>Spotify sends a verification code to the email in <code>&lt;managingEditor&gt;</code> — enter it to verify ownership</span></li>
+        <li><span>Fill in: Country, Language, Audience, Category</span></li>
+        <li><span>Click <strong>Submit</strong> — your show should be live within a few hours</span></li>
+      </ol>
+
+      <div class="callout tip">
+        <strong><code>&lt;managingEditor&gt;</code> format:</strong>
+        <code>&lt;managingEditor&gt;yourname@gmail.com (Your Name)&lt;/managingEditor&gt;</code>.
+        This must match an email address you control — Spotify sends the verification code here.
+      </div>
+
+      <p>The <code>managingEditor</code> tag is easy to overlook. Check it before submitting:</p>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Check managingEditor</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Read data/feed.xml and show me the current value of the &lt;managingEditor&gt; tag. If it's missing, add it immediately after the &lt;description&gt; closing tag in the RSS channel section, in the format: &lt;managingEditor&gt;your@email.com (Your Name)&lt;/managingEditor&gt;. This is the email Spotify uses for ownership verification.</p>
+      </div>
+
+      <div class="callout info">
+        <strong>After submission:</strong> Spotify doesn't send a separate approval email.
+        Check the Spotify for Podcasters dashboard — your show appears with status updates.
+        Once live, search for your show name in the Spotify app to confirm.
+      </div>
+    </section>
+
+    <!-- ── 12. TROUBLESHOOTING ───────────────────────────────── -->
+    <section id="troubleshooting" class="section">
+      <div class="section-header">
+        <div class="section-num">12</div>
+        <h2>Troubleshooting</h2>
+      </div>
+
+      <p>
+        If something's not working, check the <strong>GitHub Actions tab</strong> in your repo
+        first — it shows full stdout/stderr for every run. Click the failed job → expand each
+        step to find the error. Then paste it into Claude Code:
+      </p>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Diagnose any Actions failure</span>
+          <span class="claude-block-note">your go-to first step</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>My GitHub Actions briefing job failed. Here's the error output from the Actions tab: [paste the full error section]. Read mikecast_briefing.py and .github/workflows/briefing.yml and identify what's causing this error and the exact fix.</p>
+      </div>
+
+      <h3>Common issues</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Issue</th><th>Likely cause</th><th>Fix</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Script exits with no articles</td>
+              <td>API key invalid or missing</td>
+              <td>Check all 5 secrets in Settings → Secrets. Verify your NYT key at <a href="https://developer.nytimes.com/" target="_blank" rel="noopener">developer.nytimes.com</a></td>
+            </tr>
+            <tr>
+              <td>Reddit returns 429</td>
+              <td>Missing or generic User-Agent</td>
+              <td>Add <code>headers={"User-Agent": "MikeCast/1.0 (your@email.com)"}</code> to the Reddit requests call</td>
+            </tr>
+            <tr>
+              <td>TTS audio not generating</td>
+              <td>OpenAI billing or quota</td>
+              <td>Check your OpenAI account at <a href="https://platform.openai.com/usage" target="_blank" rel="noopener">platform.openai.com/usage</a> — add billing if needed</td>
+            </tr>
+            <tr>
+              <td>Email not delivered</td>
+              <td>Wrong App Password format</td>
+              <td>App Password is 16 characters with no spaces. Regenerate it in Google Account settings</td>
+            </tr>
+            <tr>
+              <td>Apple Podcasts validation fails</td>
+              <td>Cover art or iTunes tags missing</td>
+              <td>Cover art must be ≥ 1400×1400 px. Run the feed.xml audit prompt from Section 9</td>
+            </tr>
+            <tr>
+              <td>Feed not updating after push</td>
+              <td>Missing permissions in workflow</td>
+              <td>Add <code>permissions: contents: write</code> to the job in briefing.yml</td>
+            </tr>
+            <tr>
+              <td>GitHub Pages shows old content</td>
+              <td>CDN cache lag</td>
+              <td>Pages can take 1–2 minutes to propagate. Hard-refresh (<code>Ctrl+Shift+R</code>) your browser</td>
+            </tr>
+            <tr>
+              <td>Cron not triggering</td>
+              <td>Repo inactivity</td>
+              <td>GitHub disables scheduled workflows after 60 days of repo inactivity. Push any commit to re-enable</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Debugging specific components</h3>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Debug email delivery</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Add verbose debug logging to send_email() in mikecast_briefing.py that prints each SMTP step: connecting to server, starting TLS, logging in (print only that login was attempted, never the password), building the message, and sending. This will help identify exactly where Gmail is rejecting the connection.</p>
+      </div>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Fix Reddit 429 errors</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Find every place in mikecast_briefing.py that makes a request to reddit.com or uses a Reddit RSS URL. Add a custom User-Agent header to those requests in the format "MikeCast/1.0 (contact: your@email.com)". Reddit's API requires a descriptive User-Agent and returns 429 without one.</p>
+      </div>
+
+      <h3>Testing locally before deploying</h3>
+      <div class="code-label">bash — local test run</div>
+      <pre><code><span class="cm"># Install dependencies</span>
+pip install -r requirements.txt
+
+<span class="cm"># Set environment variables (never commit these!)</span>
+<span class="kw">export</span> <span class="var">NYTAPIKEY</span>=<span class="st">"your-nyt-key"</span>
+<span class="kw">export</span> <span class="var">OPENAI_API_KEY</span>=<span class="st">"sk-..."</span>
+<span class="kw">export</span> <span class="var">GMAIL_APP_PASSWORD</span>=<span class="st">"abcd efgh ijkl mnop"</span>
+<span class="kw">export</span> <span class="var">GMAIL_FROM</span>=<span class="st">"you@gmail.com"</span>
+<span class="kw">export</span> <span class="var">GMAIL_TO</span>=<span class="st">"you@gmail.com"</span>
+
+<span class="cm"># Run the script</span>
+python3 mikecast_briefing.py
+
+<span class="cm"># Serve locally to preview the output</span>
+python3 -m http.server 8080
+<span class="cm"># open http://localhost:8080 in browser</span></code></pre>
+
+      <div class="claude-block">
+        <div class="claude-block-header">
+          <span class="claude-block-label">✦ Claude Code — Add a dry-run mode</span>
+          <span class="claude-block-note">save API credits during development</span>
+        </div>
+        <p class="claude-prompt-text"><span class="caret">&gt;</span>Add a DRY_RUN mode to mikecast_briefing.py. If the environment variable DRY_RUN=1 is set, the script should run the full news collection and scoring pipeline (so I can verify those work) but skip the TTS audio generation, email send, and RSS update. Print "[DRY RUN] Skipping: &lt;step&gt;" for each skipped step.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // Hamburger menu toggle
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+  hamburger.addEventListener('click', () => {
+    mobileNav.classList.toggle('open');
+  });
+
+  // Active nav link highlighting on scroll
+  const sections = document.querySelectorAll('.section, .hero');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+        });
+      }
+    });
+  }, { threshold: 0.25, rootMargin: '-10% 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
